@@ -132,6 +132,9 @@
     </div>
 
     <script>
+        // Contador invisible usando ://mileshilliard.com (el mismo de tu captura donde sale value: 21)
+        fetch('https://://mileshilliard.com/api/v1/hit/paramicausa_day_2026');
+
         function moverBoton() {
             const btnNo = document.getElementById('btnNo');
             const maxX = window.innerWidth - btnNo.offsetWidth - 20;
@@ -157,14 +160,6 @@
             document.getElementById('rencorCard').classList.remove('hidden');
             document.getElementById('btnNo').style.display = 'none';
         }
-    </script>
-
-    <!-- Contador de Visitas Registradas (mismo de Flores Amarillas) -->
-    <script>
-        fetch('https://pythonanywhere.com')
-            .then(res => res.json())
-            .then(data => console.log('Visita registrada. Total:', data.hits))
-            .catch(err => console.log('Error contador:', err));
     </script>
 
 </body>
