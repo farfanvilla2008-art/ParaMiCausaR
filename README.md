@@ -131,7 +131,7 @@
             </button>
         </div>
 
-        <!-- CONTADORES API -->
+        <!-- CONTADORES EN LA PÁGINA -->
         <div class="contadores">
             <div class="contador-item">
                 👀 Abierto: <strong id="visitasCount">...</strong>
@@ -159,31 +159,32 @@
     </div>
 
     <script>
-        // CONFIGURACIÓN DE LA API DE CONTADORES
-        // Cambia "day-jeremy-2026" por otro texto único si quieres reiniciar los números a 0 antes de enviarlo
-        const namespace = "day-jeremy-2026";
+        // Claves únicas en ://mileshilliard.com
+        const KEY_VISITAS = "paramicausa_day_visitas_2026";
+        const KEY_NO = "paramicausa_day_no_2026";
+        const KEY_ACEPTO = "paramicausa_day_acepto_2026";
 
-        // 1. Sumar +1 cada vez que abren la página
-        fetch(`https://counterapi.dev{namespace}/visitas/up`)
+        // 1. Sumar +1 cada vez que abren la página (/hit/)
+        fetch(`https://://mileshilliard.com/api/v1/hit/${KEY_VISITAS}`)
             .then(res => res.json())
             .then(data => {
-                document.getElementById('visitasCount').innerText = data.count;
+                document.getElementById('visitasCount').innerText = data.value;
             })
             .catch(() => {
                 document.getElementById('visitasCount').innerText = "1";
             });
 
-        // 2. Cargar cuántos intentos lleva el botón "Sigo molesta"
-        fetch(`https://counterapi.dev{namespace}/intentos-no`)
+        // 2. Consultar cuántos intentos lleva el botón "Sigo molesta" (/get/)
+        fetch(`https://://mileshilliard.com/api/v1/get/${KEY_NO}`)
             .then(res => res.json())
             .then(data => {
-                document.getElementById('noCount').innerText = data.count;
+                document.getElementById('noCount').innerText = data.value || 0;
             })
             .catch(() => {
                 document.getElementById('noCount').innerText = "0";
             });
 
-        // 3. Mover el botón "Sigo molesta" y sumar +1 en la API
+        // 3. Mover botón y sumar +1 cada vez que intenta darle clic
         function moverBoton() {
             const btnNo = document.getElementById('btnNo');
             const maxX = window.innerWidth - btnNo.offsetWidth - 20;
@@ -196,25 +197,24 @@
             btnNo.style.left = `${x}px`;
             btnNo.style.top = `${y}px`;
 
-            // Registrar en la API cada vez que intenta presionarlo
-            fetch(`https://counterapi.dev{namespace}/intentos-no/up`)
+            fetch(`https://://mileshilliard.com/api/v1/hit/${KEY_NO}`)
                 .then(res => res.json())
                 .then(data => {
-                    document.getElementById('noCount').innerText = data.count;
+                    document.getElementById('noCount').innerText = data.value;
                 });
         }
 
-        // 4. Cambiar a la tarjeta final ("¡Esa es mi Day!")
+        // 4. Cuando presiona "Ya, habla ps" (suma +1 en secreto a KEY_ACEPTO)
         function aceptar() {
             document.getElementById('preguntaCard').classList.add('hidden');
             document.getElementById('rencorCard').classList.add('hidden');
             document.getElementById('respuestaCard').classList.remove('hidden');
-            
-            // Ocultar el botón flotante si se había movido por la pantalla
             document.getElementById('btnNo').style.display = 'none';
+
+            fetch(`https://://mileshilliard.com/api/v1/hit/${KEY_ACEPTO}`);
         }
 
-        // 5. Cambiar a la tarjeta del rencor
+        // 5. Mostrar la tarjeta del mensaje del rencor
         function mostrarRencor() {
             document.getElementById('preguntaCard').classList.add('hidden');
             document.getElementById('rencorCard').classList.remove('hidden');
