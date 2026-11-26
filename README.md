@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -69,20 +68,20 @@
 
     <div class="card" id="preguntaCard">
         <h1>¡Oye! 👀</h1>
-        <p>Ya pasaron 3 años... mucho tiempo, ¿no?</p>
-        <p><strong>Tú eres mi causa, por favor ya no seas falla</strong> 🥺✌️</p>
+        <p>Ya pasó... mucho tiempo, ¿no?</p>
+        <p><strong>Tu eres mi causa, por favor ya no seas falla</strong> 🥺✌️</p>
         <p>¿Hacemos las paces y nos reímos un rato?</p>
         
         <div class="buttons">
-            <button id="btnSi" onclick="aceptar()">Ya, habla pe</button>
+            <button id="btnSi" onclick="aceptar()">Ya, habla ps</button>
             <button id="btnNo" onmouseover="moverBoton()">Sigo molesta</button>
         </div>
     </div>
 
     <div class="card hidden" id="respuestaCard">
-        <h1>¡Esa es mi causa! 🎉😂</h1>
+        <h1>¡Esa es mi Day! 😂</h1>
         <p>Sabía que no me ibas a fallar.</p>
-        <p>Aquí van unas cuantas verdades para que te acuerdes de mí...</p>
+        <p>Vamos desbloqueame ps de mi otro numero yatusa...</p>
         <!-- Aquí pondremos tus frases y detalles -->
     </div>
 
